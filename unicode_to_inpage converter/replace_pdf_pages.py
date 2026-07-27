@@ -3,15 +3,20 @@ from pypdf import PdfReader, PdfWriter
 
 def replace_pdf_pages():
     # Aap ke diye gaye paths
-    main_pdf_path = r"C:\Users\PCS\Desktop\test.pdf"
-    output_pdf_path = r"C:\Users\PCS\Desktop\test_Final.pdf"
+    main_pdf_path = r"E:\unb-workstation\InPage DNA\DNA\InPage DNA\DNA_Episode_1.pdf"
+    output_pdf_path = r"E:\unb-workstation\InPage DNA\DNA\InPage DNA\DNA_Episode_1_Done.pdf"
 
     # Dictionary: Original page number (1-based) map kiya ha replacement PDF paths ke sath
     replacements = {
+      
         1: r"E:\unb-workstation\InPage DNA\DNA\InPage DNA\extracted_pages\1.pdf",
         2: r"E:\unb-workstation\InPage DNA\DNA\InPage DNA\extracted_pages\2.pdf",
         9: r"E:\unb-workstation\InPage DNA\DNA\InPage DNA\extracted_pages\9.pdf",
-        255: r"E:\unb-workstation\InPage DNA\DNA\InPage DNA\extracted_pages\255.pdf"
+        256: r"E:\unb-workstation\InPage DNA\DNA\InPage DNA\extracted_pages\256.pdf"
+        
+        
+    
+       
     }
 
     # Main PDF reader aur output ke liye writer initialize kar rahay han

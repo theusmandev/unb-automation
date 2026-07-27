@@ -7,15 +7,19 @@ import os
 # ==========================================
 
 # 1. Yahan apne PDF novel ka path daalein
-PDF_FILE_PATH = r"C:\Users\PCS\Desktop\test1.pdf"
+PDF_FILE_PATH = r"C:\Users\PCS\Downloads\n\range sharab.pdf"
 
-# 2. Header text jo ignore karna hai
-HEADER_TEXT_TO_IGNORE = "Published On URDUNOVELBANKS.COM"
-# HEADER_TEXT_TO_IGNORE = "Published On URDUNOVELBANKS.COM"
+# 2. Texts ya Sentences jo ignore karne hain (List ki form mein daalein)
+# Aap is list mein comma (,) laga kar mazeed sentences ya words add kar sakte hain.
+TEXTS_TO_IGNORE = [
+    "Published On URDUNOVELBANKS.COM",
+    "Koi aur English sentence jo skip karna hai",
+    "SpecificWordToIgnore"
+]
 # ==========================================
 
 
-def extract_english_from_pdf(doc, output_txt_path, header_to_ignore=""):
+def extract_english_from_pdf(doc, output_txt_path, texts_to_ignore=[]):
     # Yeh Regex pattern sirf English words aur unke darmiyan spaces/punctuation ko match karega
     eng_pattern = re.compile(r'[a-zA-Z]+(?:[\s.,!?\'-]+[a-zA-Z]+)*')
 
@@ -30,9 +34,10 @@ def extract_english_from_pdf(doc, output_txt_path, header_to_ignore=""):
             page = doc.load_page(page_num)
             text = page.get_text()
 
-            # Agar koi header text pass kiya gaya hai, to usko page text se hata dein
-            if header_to_ignore:
-                text = text.replace(header_to_ignore, "")
+            # Jo texts list mein hain, un sab ko bari bari page text se hata dein
+            if texts_to_ignore:
+                for ignore_text in texts_to_ignore:
+                    text = text.replace(ignore_text, "")
 
             # Regex ke zariye English text ko find karna
             english_matches = eng_pattern.findall(text)
@@ -80,7 +85,7 @@ def detect_fazool_question_marks(doc, output_txt_path):
     print(f"[Question Mark Detection] Complete! Total {issues_found_count} fazool '?' mile hain.")
     print(f"[Question Mark Detection] Report '{output_txt_path}' mein save ho gayi.")
 
-def analyze_pdf(pdf_path, header_text):
+def analyze_pdf(pdf_path, ignore_list):
     # Desktop ka path dynamically nikalna aur 'reports' folder banana
     desktop_path = os.path.join(os.path.expanduser("~"), "Desktop")
     reports_folder = os.path.join(desktop_path, "reports")
@@ -104,7 +109,7 @@ def analyze_pdf(pdf_path, header_text):
     print("="*50 + "\n")
 
     # Dono functions ko call karna
-    extract_english_from_pdf(doc, eng_output_file, header_to_ignore=header_text)
+    extract_english_from_pdf(doc, eng_output_file, texts_to_ignore=ignore_list)
     print("-" * 30)
     detect_fazool_question_marks(doc, qmarks_output_file)
 
@@ -118,4 +123,4 @@ def analyze_pdf(pdf_path, header_text):
 # --- Execution ---
 if __name__ == "__main__":
     # Top par set kiye gaye variables yahan use ho rahe hain
-    analyze_pdf(PDF_FILE_PATH, HEADER_TEXT_TO_IGNORE)
+    analyze_pdf(PDF_FILE_PATH, TEXTS_TO_IGNORE)
