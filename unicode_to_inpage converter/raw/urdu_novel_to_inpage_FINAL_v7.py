@@ -52,7 +52,7 @@ from collections import Counter
 #  ⚙️  SETTINGS — Yahan sirf yahi section change karna hai
 # ══════════════════════════════════════════════════════════════
 
-INPUT_PATH  = r"C:\Users\PCS\Downloads\Untitled document.docx"
+INPUT_PATH  = r"C:\Users\PCS\Downloads\tmp\p\ربّ سے جوڑنے کا سفر  writer.... NATASHA.docx"
 OUTPUT_PATH = r"E:\unb-workstation\DNA\InPage DNA\1-Done_final.txt"
 
 # Decorative symbols ka kya karna hai:

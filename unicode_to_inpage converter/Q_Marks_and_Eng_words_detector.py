@@ -7,14 +7,14 @@ import os
 # ==========================================
 
 # 1. Yahan apne PDF novel ka path daalein
-PDF_FILE_PATH = r"C:\Users\PCS\Downloads\n\range sharab.pdf"
+PDF_FILE_PATH = r"C:\Users\PCS\Downloads\test.pdf"
 
 # 2. Texts ya Sentences jo ignore karne hain (List ki form mein daalein)
 # Aap is list mein comma (,) laga kar mazeed sentences ya words add kar sakte hain.
 TEXTS_TO_IGNORE = [
     "Published On URDUNOVELBANKS.COM",
-    "Koi aur English sentence jo skip karna hai",
-    "SpecificWordToIgnore"
+    "O"
+    
 ]
 # ==========================================
 
