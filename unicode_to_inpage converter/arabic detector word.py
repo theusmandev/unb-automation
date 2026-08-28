@@ -18,7 +18,7 @@ from docx import Document
 # ==========================================
 
 # 1. Yahan apni Word novel/file ka path daalein
-DOCX_FILE_PATH = r"C:\Users\PCS\Downloads\tmp\p\UNB-2026-0086-manuscript-inbound329498432064775714.docx"
+DOCX_FILE_PATH = r"C:\Users\PCS\Downloads\UNB-2026-0079-episode-2-inbound6334403524476949683.docx"
 
 # 2. Yahan apni PDF file ka path daalein — jis PDF ke ACTUAL page numbers
 #    aapko report mein chahiye (e.g. InPage se bani PDF, jis mein page-
@@ -26,7 +26,7 @@ DOCX_FILE_PATH = r"C:\Users\PCS\Downloads\tmp\p\UNB-2026-0086-manuscript-inbound
 #    proportional (character-count) mapping use karti hai, is liye page
 #    counts match hone ki zaroorat nahi. Text isi PDF se NAHI liya jayega,
 #    sirf page-boundaries maloom karne ke liye use hogi.
-PDF_FILE_PATH = r"C:\Users\PCS\Downloads\333333.pdf"
+PDF_FILE_PATH = r"C:\Users\PCS\Downloads\test1.pdf"
 
 # 3. Texts ya Sentences jo ignore karne hain
 TEXTS_TO_IGNORE = [

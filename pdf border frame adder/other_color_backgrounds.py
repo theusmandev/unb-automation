@@ -19,11 +19,11 @@ def add_perfect_border(input_pdf_path, output_pdf_path, transparent_image_path):
 
 
 # --- Aapke Paths ---
-input_pdf = r"C:\Users\PCS\Downloads\Sahar (3).pdf"
+input_pdf = r"C:\Users\PCS\Downloads\Untitled document_pagenumber.pdf"
 
 # YAHAN APNI NAYI TRANSPARENT PNG KA PATH DENA HAI:
-transparent_frame = r"C:\Users\PCS\Downloads\Untitled design-Photoroom-Photoroom.png"
-output_pdf = r"C:\Users\PCS\Downloads\Akhi by hooria Amna khan final_perfect.pdf"
+transparent_frame = r"E:\unb-workstation\borders\ok.png"
+output_pdf = r"C:\Users\PCS\Downloads\Untitled document_pagenumber-output.pdf"
 
 add_perfect_border(input_pdf, output_pdf, transparent_frame)
 

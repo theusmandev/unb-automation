@@ -32,8 +32,8 @@ from collections import Counter
 #  ⚙️  SETTINGS — Yahan sirf yahi section change karna hai
 # ══════════════════════════════════════════════════════════════
 
-INPUT_PATH  = r"C:\Users\PCS\Downloads\tmp\p\UNB-2026-0086-manuscript-inbound329498432064775714.docx"
-OUTPUT_PATH = r"C:\Users\PCS\Downloads\output.txt"
+INPUT_PATH  = r"C:\Users\PCS\Downloads\UNB-2026-0079-episode-2-inbound6334403524476949683.docx"
+OUTPUT_PATH = r"C:\Users\PCS\Downloads\output1.txt"
 # V4.3 FIX: Agar Word file mein OCR ya typist ki ghaltiyan hain, unhe yahan theek karein
 TYPO_FIXES = {
     'کلاشٹ': 'کلازٹ',
