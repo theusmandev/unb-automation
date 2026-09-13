@@ -3,16 +3,14 @@ from pypdf import PdfReader, PdfWriter
 
 def replace_pdf_pages():
     # Aap ke diye gaye paths
-    main_pdf_path = r"E:\unb-workstation\InPage DNA\DNA\InPage DNA\DNA_Episode_1.pdf"
-    output_pdf_path = r"E:\unb-workstation\InPage DNA\DNA\InPage DNA\DNA_Episode_1_Done.pdf"
+    main_pdf_path = r"E:\unb-workstation\InPage DNA\Episode 3\DNA Episode 3_Final.pdf"
+    output_pdf_path = r"E:\unb-workstation\InPage DNA\Episode 3\DNA Episode 3_V2_done.pdf"
 
     # Dictionary: Original page number (1-based) map kiya ha replacement PDF paths ke sath
     replacements = {
       
-        1: r"E:\unb-workstation\InPage DNA\DNA\InPage DNA\extracted_pages\1.pdf",
-        2: r"E:\unb-workstation\InPage DNA\DNA\InPage DNA\extracted_pages\2.pdf",
-        9: r"E:\unb-workstation\InPage DNA\DNA\InPage DNA\extracted_pages\9.pdf",
-        256: r"E:\unb-workstation\InPage DNA\DNA\InPage DNA\extracted_pages\256.pdf"
+        2: r"E:\unb-workstation\InPage DNA\Episode 3\a.pdf.pdf"
+
         
         
     
