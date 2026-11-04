@@ -3,7 +3,7 @@ import math
 from PIL import Image, ImageEnhance, ImageStat, ImageDraw, ImageFilter, ImageFont
 
 # Input & Output folders
-input_folder = r"C:\Users\PCS\Downloads\New folder"
+input_folder = r"C:\Users\PCS\Downloads\New folder (7)"
 output_folder = os.path.join(input_folder, 'thumbnails_1200x800')
 os.makedirs(output_folder, exist_ok=True)
 

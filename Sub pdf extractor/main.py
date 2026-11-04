@@ -70,11 +70,11 @@ def extract_pdf_pages(input_pdf_path, start_page, end_page, output_folder, outpu
 # 🔥 Example Usage (Your Paths)
 # ---------------------------
 if __name__ == "__main__":
-    input_pdf_path = r"E:\vu\Handouts\cs401_assembly_language(_79_).pdf"
+    input_pdf_path = r"C:\Users\PCS\Downloads\tmp\p\Khwateen digest July 2026.pdf"
     output_folder = r"C:\Users\PCS\Downloads\cs401"
 
-    start_page = 103  # <-- Change as needed
-    end_page = 112 # <-- Change as needed
+    start_page = 134  # <-- Change as needed
+    end_page = 161 # <-- Change as needed
 
     extract_pdf_pages(input_pdf_path, start_page, end_page, output_folder, "extracted_pages.pdf")
 

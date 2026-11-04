@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post Cleaner — صرف پیراگراف ٹیگز</title>
+<style>
+  :root {
+    --bg: #f7f5f2;
+    --card-bg: #ffffff;
+    --text: #2b2118;
+    --muted: #6b6258;
+    --accent: #8a1538;
+    --accent-hover: #6f0f2c;
+    --border: #e2ddd6;
+    --mono-bg: #f1eee9;
+    --success-bg: #eaf6ec;
+    --success-text: #1f7a34;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1a1614;
+      --card-bg: #241f1c;
+      --text: #ece7e1;
+      --muted: #a89e93;
+      --accent: #ff7a90;
+      --accent-hover: #ff98a9;
+      --border: #3a332e;
+      --mono-bg: #2d2723;
+      --success-bg: #16301d;
+      --success-text: #7fdb95;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1a1614;
+    --card-bg: #241f1c;
+    --text: #ece7e1;
+    --muted: #a89e93;
+    --accent: #ff7a90;
+    --accent-hover: #ff98a9;
+    --border: #3a332e;
+    --mono-bg: #2d2723;
+    --success-bg: #16301d;
+    --success-text: #7fdb95;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Tahoma, "Noto Nastaliq Urdu", sans-serif;
+    padding: 24px 16px 60px;
+  }
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 22px;
+    margin: 0 0 6px;
+    color: var(--accent);
+  }
+  .sub {
+    color: var(--muted);
+    margin: 0 0 22px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--text);
+  }
+  textarea {
+    width: 100%;
+    min-height: 220px;
+    resize: vertical;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--mono-bg);
+    color: var(--text);
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.8;
+    direction: rtl;
+  }
+  textarea:focus { outline: 2px solid var(--accent); }
+
+  .row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  button {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+  .btn-secondary:hover { background: var(--mono-bg); }
+
+  .status {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--success-bg);
+    color: var(--success-text);
+    font-size: 14px;
+    display: none;
+  }
+  .status.show { display: block; }
+
+  .stats {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 10px;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 30px;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>پوسٹ کلینر</h1>
+    <p class="sub">اپنی WordPress پوسٹ کا کوڈ (Gutenberg comments، اضافی tags وغیرہ کے ساتھ) نیچے پیسٹ کریں۔ نتیجہ خود بخود <code>wc-post</code> div میں wrap ہو جائے گا اور ہر پیراگراف کے بعد ایک <code>&lt;br&gt;</code> بھی لگ جائے گا۔</p>
+
+    <div class="card">
+      <label for="input">پرانا (Messy) کوڈ</label>
+      <textarea id="input" placeholder="یہاں پیسٹ کریں..."></textarea>
+
+      <div class="row">
+        <button class="btn-primary" onclick="cleanNow()">صاف کریں</button>
+        <button class="btn-secondary" onclick="clearAll()">صاف / خالی کریں</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <label for="output">نتیجہ (Clean کوڈ)</label>
+      <textarea id="output" readonly placeholder="یہاں صاف شدہ کوڈ آئے گا..."></textarea>
+      <div class="row">
+        <button class="btn-secondary" onclick="copyOutput()">کاپی کریں</button>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="status" id="status">کاپی ہو گیا ✔</div>
+    </div>
+
+    <footer>Sirf browser mein chalta hai — kuch bhi server par nahi jata</footer>
+  </div>
+
+<script>
+function escapeHtml(str) {
+  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+const BLOCK_TAGS = ['p','div','li','h1','h2','h3','h4','h5','h6','section','article','blockquote','figure','figcaption'];
+
+function walk(node, parts) {
+  node.childNodes.forEach(child => {
+    if (child.nodeType === Node.TEXT_NODE) {
+      parts.push(escapeHtml(child.textContent));
+    } else if (child.nodeType === Node.ELEMENT_NODE) {
+      const tag = child.tagName.toLowerCase();
+      if (tag === 'br') {
+        parts.push('<br>');
+      } else if (tag === 'script' || tag === 'style') {
+        // skip entirely
+      } else {
+        walk(child, parts);
+      }
+    }
+  });
+}
+
+function extractParagraphs(root) {
+  const paragraphs = [];
+  let current = [];
+
+  function flush() {
+    const text = current.join('').trim();
+    if (text !== '') paragraphs.push(text);
+    current = [];
+  }
+
+  function traverse(node) {
+    node.childNodes.forEach(child => {
+      if (child.nodeType === Node.TEXT_NODE) {
+        current.push(escapeHtml(child.textContent));
+      } else if (child.nodeType === Node.ELEMENT_NODE) {
+        const tag = child.tagName.toLowerCase();
+        if (tag === 'script' || tag === 'style') {
+          return;
+        }
+        if (tag === 'br') {
+          current.push('<br>');
+        } else if (BLOCK_TAGS.includes(tag)) {
+          flush();
+          const innerParts = [];
+          walk(child, innerParts);
+          const innerText = innerParts.join('').trim();
+          if (innerText !== '') paragraphs.push(innerText);
+        } else {
+          traverse(child);
+        }
+      }
+    });
+  }
+
+  traverse(root);
+  flush();
+  return paragraphs;
+}
+
+function cleanNow() {
+  const raw = document.getElementById('input').value;
+  const withoutComments = raw.replace(/<!--[\s\S]*?-->/g, '');
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(withoutComments, 'text/html');
+  const paragraphs = extractParagraphs(doc.body);
+
+  // Har paragraph ke baad ek <br> tag
+  const paraLines = paragraphs.map(p => `<p>${p}</p><br>`);
+  const inner = paraLines.join('\n');
+
+  const result = `<div class="wc-post" dir="rtl">\n${inner}\n</div>`;
+
+  document.getElementById('output').value = result;
+  document.getElementById('stats').textContent = paragraphs.length + ' paragraphs mile.';
+}
+
+function clearAll() {
+  document.getElementById('input').value = '';
+  document.getElementById('output').value = '';
+  document.getElementById('stats').textContent = '';
+  document.getElementById('status').classList.remove('show');
+}
+
+function copyOutput() {
+  const output = document.getElementById('output');
+  if (!output.value) return;
+  navigator.clipboard.writeText(output.value).then(() => {
+    const status = document.getElementById('status');
+    status.classList.add('show');
+    setTimeout(() => status.classList.remove('show'), 2000);
+  });
+}
+</script>
+</body>
+</html>

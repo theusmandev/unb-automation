@@ -15,11 +15,15 @@
 ║              nahi bantа, isliye words aapas mein chipakte    ║
 ║              nahi (InPage mein English text ab sahi space    ║
 ║              ke saath show hoga)                              ║
+║  ✓ NEW: .doc (purani Word file) bhi ab supported hai         ║
 ╚══════════════════════════════════════════════════════════════╝
 
   INSTALL (sirf docx ke liye zaroori):
       pip install python-docx
 
+  .doc file ke liye (koi ek):
+      pip install pywin32   (agar MS Word installed hai)
+      ya LibreOffice install karo (free)
 
 """
 
@@ -32,7 +36,7 @@ from collections import Counter
 #  ⚙️  SETTINGS — Yahan sirf yahi section change karna hai
 # ══════════════════════════════════════════════════════════════
 
-INPUT_PATH  = r"C:\Users\PCS\Downloads\UNB-2026-0079-episode-3-inbound9191183940576716772.docx"
+INPUT_PATH  = r"C:\Users\PCS\Downloads\UNB-2026-0135-episode-3-Al Qassam k Mujahid by huda.doc"
 OUTPUT_PATH = r"C:\Users\PCS\Downloads\output.txt"
 # V4.3 FIX: Agar Word file mein OCR ya typist ki ghaltiyan hain, unhe yahan theek karein
 TYPO_FIXES = {
@@ -433,6 +437,61 @@ def read_docx(path: str) -> str:
                 lines.append(cells)
     return '\n'.join(lines)
 
+def read_doc(path: str) -> str:
+    """Purani .doc file ko temporary .docx mein convert karke parhta hai.
+    Pehle MS Word (pywin32), phir LibreOffice try karta hai."""
+    import tempfile
+    import shutil
+    import subprocess
+
+    abs_path = os.path.abspath(path)
+    tmp_dir = tempfile.mkdtemp()
+    try:
+        # Tareeqa 1: MS Word (Windows par, pip install pywin32)
+        try:
+            import win32com.client
+            word = win32com.client.DispatchEx("Word.Application")
+            word.Visible = False
+            try:
+                doc = word.Documents.Open(abs_path, ReadOnly=True)
+                out = os.path.join(tmp_dir, "converted.docx")
+                doc.SaveAs2(out, FileFormat=16)  # 16 = docx
+                doc.Close(False)
+            finally:
+                word.Quit()
+            if os.path.exists(out):
+                print("    ✓ .doc -> .docx (MS Word se convert hui)")
+                return read_docx(out)
+        except Exception:
+            pass
+
+        # Tareeqa 2: LibreOffice
+        soffice = (shutil.which('soffice') or shutil.which('libreoffice')
+                   or next((p for p in (
+                       r"C:\Program Files\LibreOffice\program\soffice.exe",
+                       r"C:\Program Files (x86)\LibreOffice\program\soffice.exe")
+                       if os.path.exists(p)), None))
+        if soffice:
+            try:
+                subprocess.run(
+                    [soffice, '--headless', '--convert-to', 'docx',
+                     '--outdir', tmp_dir, abs_path],
+                    check=True, capture_output=True, timeout=180)
+                out = os.path.join(
+                    tmp_dir, os.path.splitext(os.path.basename(abs_path))[0] + '.docx')
+                if os.path.exists(out):
+                    print("    ✓ .doc -> .docx (LibreOffice se convert hui)")
+                    return read_docx(out)
+            except Exception:
+                pass
+
+        print("\n  ✗ .doc file parhne ke liye MS Word (aur 'pip install pywin32')")
+        print("    ya LibreOffice install hona zaroori hai.")
+        print("    Ya file ko Word mein khol kar .docx ke taur par Save As kar lo.\n")
+        sys.exit(1)
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
 # ══════════════════════════════════════════════════════════════
 #  REPORT PRINTER
 # ══════════════════════════════════════════════════════════════
@@ -445,9 +504,13 @@ def print_report(unmapped: set, replaced: Counter, total: int, unconverted: int)
     print("┌─────────────────────────────────────────────┐")
     print("│              CONVERSION REPORT              │")
     print("├─────────────────────────────────────────────┤")
-    print(f"│  Total characters    : {total:>8,}             │")
-    print(f"│  Successfully mapped : {converted:>8,}  ({pct}%)  │")
-    print(f"│  Unmapped (as-is)    : {unconverted:>8,}             │")
+    unpct = round(unconverted / max(total, 1) * 100, 2)
+    row1 = f"  Total characters    : {total:>8,}  (100%)"
+    row2 = f"  Successfully mapped : {converted:>8,}  ({pct}%)"
+    row3 = f"  Unmapped (as-is)    : {unconverted:>8,}  ({unpct}%)"
+    print(f"│{row1:<45}│")
+    print(f"│{row2:<45}│")
+    print(f"│{row3:<45}│")
     print("├─────────────────────────────────────────────┤")
 
     if replaced:
@@ -488,12 +551,17 @@ def main():
         sys.exit(1)
 
     ext = os.path.splitext(INPUT_PATH)[1].lower()
-    if ext not in ('.txt', '.docx'):
-        print("\n  ✗ Sirf .txt aur .docx support hain.")
+    if ext not in ('.txt', '.docx', '.doc'):
+        print("\n  ✗ Sirf .txt, .docx aur .doc support hain.")
         sys.exit(1)
 
     print("\n  [1/4] File parh raha hoon...")
-    text = read_txt(INPUT_PATH) if ext == '.txt' else read_docx(INPUT_PATH)
+    if ext == '.txt':
+        text = read_txt(INPUT_PATH)
+    elif ext == '.doc':
+        text = read_doc(INPUT_PATH)
+    else:
+        text = read_docx(INPUT_PATH)
 
     # Apply Typo Fixes First
     if TYPO_FIXES:

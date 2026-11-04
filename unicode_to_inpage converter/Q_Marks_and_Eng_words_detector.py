@@ -7,7 +7,7 @@ import os
 # ==========================================
 
 # 1. Yahan apne PDF novel ka path daalein
-PDF_FILE_PATH = r"C:\Users\PCS\Downloads\jang e baqa episode 3.pdf"
+PDF_FILE_PATH = r"C:\Users\PCS\Downloads\Dadras upload.pdf"
 
 # 2. Texts ya Sentences jo ignore karne hain (List ki form mein daalein)
 # Aap is list mein comma (,) laga kar mazeed sentences ya words add kar sakte hain.

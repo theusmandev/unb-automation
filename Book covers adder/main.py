@@ -97,5 +97,5 @@ def add_image_as_cover(folder_path):
 
 
 if __name__ == "__main__":
-    folder_path = r"C:\Users\PCS\Downloads\New folder (3)"
+    folder_path = r"E:\unb-workstation\InPage DNA\inertia\New folder"
     add_image_as_cover(folder_path)

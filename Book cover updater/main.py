@@ -109,7 +109,7 @@ def replace_first_page(folder_path):
                 pass
 
 if __name__ == "__main__":
-    folder_path = r"C:\Users\PCS\Downloads\temp upload\New folder"
+    folder_path = r"C:\Users\PCS\Downloads\New folder (5)"
     replace_first_page(folder_path)
 
 

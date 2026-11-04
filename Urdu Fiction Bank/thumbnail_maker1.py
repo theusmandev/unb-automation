@@ -5,7 +5,7 @@ from PIL import Image, ImageEnhance, ImageStat, ImageDraw, ImageFilter, ImageFon
 # ────────────────────────────────────────────────
 #                 Input & Output
 # ────────────────────────────────────────────────
-input_folder = r"C:\Users\PCS\Downloads\New folder"
+input_folder = r"C:\Users\PCS\Downloads\thumbnails"
 output_folder = os.path.join(input_folder, 'thumbnails_1200x800')
 os.makedirs(output_folder, exist_ok=True)
 
