@@ -1,7 +1,7 @@
 import os
 
 # ====== Yahan apni file ka path likhen ======
-INPUT_PATH = r"E:\unb-workstation\InPage DNA\inertia\4.txt"
+INPUT_PATH = r"E:\unb-workstation\InPage DNA\Episode 5\4.txt"
 # ============================================
 
 folder = os.path.dirname(INPUT_PATH)

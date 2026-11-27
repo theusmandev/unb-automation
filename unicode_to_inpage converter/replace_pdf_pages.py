@@ -7,13 +7,15 @@ from pypdf import PdfReader, PdfWriter
 
 def replace_pdf_pages():
     # Aap ke diye gaye paths
-    main_pdf_path = r"E:\unb-workstation\InPage DNA\inertia\Inertia_Epi_1_to_4.pdf"
-    output_pdf_path = r"E:\unb-workstation\InPage DNA\inertia\Inertia_Epi_1_to_4_.pdf"
+    main_pdf_path = r"C:\Users\PCS\Downloads\today\BAB E NAHL by Maroosha Mishkat Ep 1_.pdf"
+    output_pdf_path = r"C:\Users\PCS\Downloads\today\BAB E NAHL by Maroosha Mishkat Ep 1_output.pdf"
 
     # Dictionary: Original page number (1-based) map kiya ha replacement PDF paths ke sath
     replacements = {
       
-        1: r"E:\unb-workstation\InPage DNA\inertia\cover.pdf",
+        2: r"C:\Users\PCS\Downloads\2.pdf",
+        5: r"C:\Users\PCS\Downloads\5.pdf",
+        72: r"C:\Users\PCS\Downloads\72.pdf",
        
 
         
